@@ -73,6 +73,16 @@
   }
   btns.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-ab')); }; });
 
+  // Si dentro del iframe se navega FUERA del configurador (Catálogo, Contacto, logo→Home, etc.),
+  // salir del wrapper subiendo esa página al nivel superior → la barra "Modo prueba" no se ve en otras secciones.
+  function onFrameNav(fr){
+    var href; try{ href=fr.contentWindow.location.href; }catch(e){ return; }
+    var file=decodeURIComponent(href.split('/').pop().split('?')[0].split('#')[0]);
+    if(file!==SRC.a && file!==SRC.b) window.location.replace(href);
+  }
+  fa.addEventListener('load', function(){ onFrameNav(fa); });
+  fb.addEventListener('load', function(){ onFrameNav(fb); });
+
   // Precarga B en segundo plano tras el primer render, para que el cambio A→B sea instantáneo.
   window.addEventListener('load', function(){ setTimeout(function(){ if(!fb.getAttribute('src')) fb.src=SRC.b; }, 700); });
 

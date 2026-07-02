@@ -143,8 +143,13 @@ Para comparar las dos versiones sin duplicar navegación, se unificó todo detr�
   fina "Modo prueba" con selector A (Visual) / B (Guiado), sobria (se lee como herramienta interna,
   no compite ni toca el branding). Recuerda la elección (`localStorage mc_cfg_ab`) y reenvía `?edit=`
   al Visual (fuerza A). Guard anti-recursión si el wrapper quedara embebido.
-- **Los dos configuradores NO se modificaron** (salvo quitar del nav del Guiado los cross-links A/B,
-  que ahora los maneja el selector). Cero acoplamiento.
+- **La barra sólo se ve dentro del configurador**: cada configurador lleva `<base target="_top">`, así
+  cualquier navegación hacia afuera (Catálogo, Home, Contacto, logo) rompe el iframe y sube al nivel
+  superior → la barra "Modo prueba" no aparece en otras secciones. Funciona en file:// y http (leer la
+  URL del iframe por JS lo bloquea file:// por origen `null`; `target=_top` no depende de scripting).
+  El wrapper además tiene un escape por JS como refuerzo (sólo aplica sobre http).
+- **Los dos configuradores casi no se modificaron**: sólo se quitó del nav del Guiado los cross-links A/B
+  (ahora los maneja el selector) y se agregó `<base target="_top">` (inocuo fuera del wrapper).
 - Todos los enlaces del sitio (nav, footers, catálogo, "Editar" del carrito con `?edit=`, home,
   mi-cuenta, 404, sobre-nosotros) apuntan ahora a `configurador.html`. El home colapsó el par de
   botones A/B en uno solo.
