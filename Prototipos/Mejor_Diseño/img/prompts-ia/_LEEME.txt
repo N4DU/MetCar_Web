@@ -1,0 +1,41 @@
+PROMPTS DE IMAGEN — DIRECCIÓN DE ARTE METCAR
+=============================================
+
+Qué es esta carpeta
+-------------------
+Cada TXT de acá es el prompt de UNA imagen que el sitio necesita y todavía
+no tiene (o tiene en calidad provisoria). El flujo pensado es:
+
+  1. Sacar una FOTO REAL del lugar/producto (celular alcanza, ver requisitos
+     en cada TXT).
+  2. Usar esa foto como imagen base en una herramienta de IA de edición
+     (img2img / "edit with prompt"), pegando el prompt del TXT.
+  3. Exportar en WebP al tamaño indicado y guardarla donde dice cada TXT.
+
+Por qué foto real + IA y no IA pura
+------------------------------------
+El sitio vende confianza de empresa real: depósito real, gente real,
+productos reales. La IA se usa para emparejar luz, limpiar fondo y dar
+consistencia fotográfica entre imágenes sacadas en días distintos, NO para
+inventar lugares que no existen. Si la imagen final no se parece al lugar
+real, se descarta.
+
+Criterios comunes a todas las imágenes del sitio
+------------------------------------------------
+- Paleta: la imagen debe convivir con el sistema Metcar (fondos oscuros
+  #131110, acento rojo #B83214). Los rojos presentes en la escena (cajas,
+  camioneta, logo) deben tirar a ese rojo ladrillo, no a rojo saturado puro.
+- Luz: dirección de luz principal arriba-izquierda, contraste medio-alto,
+  sombras con detalle (nada lavado ni HDR artificial).
+- Grano/textura: sutil, tipo foto de cámara réflex; NADA de plástico de IA
+  (piel de cera, bordes derretidos, texto ilegible inventado).
+- Personas: si aparecen, con ropa de trabajo real, sin poses de stock.
+- Texto en la escena: solo el que exista de verdad (carteles, etiquetas).
+  Si la IA inventa texto, regenerar o retocar.
+
+Estado
+------
+  fachada-sarandi-grande.txt   → hueco visible hoy en sobre-nosotros.html (galería)
+  equipo-en-taller.txt         → hueco visible hoy en sobre-nosotros.html (galería)
+  producto-catalogo-plantilla.txt → plantilla para TODAS las fotos de producto
+                                    (base: fotos crudas en Imagenes/Catalogo raw/)

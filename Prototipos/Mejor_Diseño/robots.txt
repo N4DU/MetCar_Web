@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /carrito.html
+Disallow: /login.html
+Disallow: /registro.html
+Disallow: /mi-cuenta.html
+Disallow: /admin.html
+
+Sitemap: https://metcar.uy/sitemap.xml

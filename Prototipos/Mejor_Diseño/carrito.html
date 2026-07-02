@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#131110">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23B83214'/><text x='16' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold' font-size='22'>M</text></svg>">
 <title>Mi pedido · Metcar · Insumos Hidráulicos y Herramientas · Uruguay</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Revisá tu pedido Metcar, ajustá cantidades y solicitá la cotización. Sin pago online: Metcar te cotiza y coordinás el pago aparte. Envíos a todo el país.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -326,6 +327,9 @@ a.crumb:hover{color:#fff}
 }
 .skip-link{position:absolute;top:-100%;left:0;background:#B83214;color:#fff;padding:10px 16px;font-family:sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;z-index:10000;text-decoration:none;border-radius:0 0 3px 0;transition:top .1s}
 .skip-link:focus{top:0}
+
+/* Foco visible en campos (WCAG 2.4.7) */
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -504,7 +508,7 @@ a.crumb:hover{color:#fff}
       detail = '<div class="ci-detail">'+p.detail.map(function(d){ return '<span>'+esc(d)+'</span>'; }).join('')+'</div>';
     }
     var codeLbl = it.code.indexOf('CFG-')===0 ? 'Manguera a medida' : it.code;
-    var editBtn = p.configured
+    var editBtn = p.configured && it.custom && it.custom.config
       ? '<a class="ci-edit" href="configurador.html?edit='+encodeURIComponent(it.line)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Editar</a>'
       : '';
     var warn = !p.stock ? '<div class="ci-note-warn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>Sin stock — la disponibilidad se confirma en la cotización</div>' : '';
@@ -649,7 +653,7 @@ a.crumb:hover{color:#fff}
     setTimeout(function(){ btn.innerHTML = orig; btn.style.borderColor=''; btn.style.color=''; }, 2200);
   }
 
-  /* nota → sessionStorage (al escribir) */
+  /* nota → localStorage (al escribir) */
   function persistNote(){
     var ta = document.getElementById('cart-note');
     if(ta){ try { localStorage.setItem(NOTE_KEY, ta.value); } catch(e){} }

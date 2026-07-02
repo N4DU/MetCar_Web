@@ -1,0 +1,54 @@
+IMAGEN: FACHADA METCAR — SARANDÍ GRANDE
+========================================
+Destino en la web : sobre-nosotros.html → sección "En imágenes" (galería),
+                    tercer lugar (hoy es un placeholder gris con ícono).
+Archivo final     : img/historia-fachada.webp
+Tamaño / formato  : 1200×900 px aprox (relación ~4:3), WebP calidad 80,
+                    objetivo < 120 KB.
+Objetivo comunicacional
+-----------------------
+Probar que Metcar existe físicamente: un local real, en un pueblo real.
+Es la foto que un cliente del interior mira antes de mandar plata por una
+cotización. Tiene que decir "empresa seria de pueblo, con años acá",
+no "galpón anónimo" ni "corporación de render".
+
+FOTO BASE REQUERIDA (sacar en el lugar)
+---------------------------------------
+- Fachada del local en Andrés Romero esq. Treinta y Tres, Sarandí Grande.
+- Hora: media tarde con sol bajo (16:30–18:00 en invierno, 18:00–19:30 en
+  verano), con el sol iluminando la fachada de costado. Evitar mediodía
+  (sombras duras verticales) y días nublados planos.
+- Posición: desde la esquina opuesta, a la altura del pecho, encuadrando la
+  esquina del edificio en tres cuartos (se ven las DOS calles). Incluir un
+  poco de vereda y calle al frente como piso de la composición.
+- Que se vea el cartel/logo del local si existe. Si hay camioneta de la
+  empresa, estacionarla al frente, levemente escorzada.
+- Sin gente posando. Puede haber movimiento real (alguien entrando, un
+  perro, una bicicleta) — suma verdad.
+
+PROMPT DE EDICIÓN IA (aplicar SOBRE la foto base)
+--------------------------------------------------
+Fotografía documental de la fachada de un comercio industrial en un pueblo
+del interior de Uruguay, vista en tres cuartos desde la esquina opuesta.
+Luz dorada de última hora de la tarde entrando en ángulo bajo desde la
+izquierda, sombras largas y suaves sobre la vereda. Cielo despejado con
+leve gradiente cálido-a-neutro. Conservar EXACTAMENTE la arquitectura,
+cartelería, proporciones y entorno de la foto original — no inventar
+edificios, no agregar pisos, no cambiar tipografías de carteles. Limpiar
+elementos accidentales menores (contenedor de basura, cables caídos en
+primer plano) solo si tapan la fachada. Corrección de color: medios tonos
+cálidos, negros profundos con detalle, rojos hacia ladrillo (#B83214).
+Aspecto de cámara réflex full-frame, lente 35 mm, f/8, ISO bajo, grano
+fino natural. Estilo: fotografía de arquitectura vernácula documental
+(sin HDR, sin saturación de red social, sin viñeteo artificial).
+
+NEGATIVOS (evitar)
+------------------
+Texto inventado en carteles, personas deformadas, cielo reemplazado por
+atardecer dramático falso, reflejos imposibles, limpieza excesiva que haga
+el lugar parecer un render, proporciones de edificio alteradas.
+
+CRITERIO DE ACEPTACIÓN
+----------------------
+Alguien de Sarandí Grande que pasa todos los días por esa esquina tiene
+que reconocer el lugar sin dudar. Si duda, la edición se pasó de rosca.
