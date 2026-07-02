@@ -131,6 +131,7 @@ Sobre `Configurador Guiado.html`, verificando cada cambio con Playwright (navega
 - Medidas rápidas (chips de largo) en el paso de largo.
 - Cards de racor enriquecidas (familia + género + ángulo + medidas + stock, de terminales.js).
 - Accesibilidad: aria-pressed en opciones, rail navegable por teclado, foco visible, aria-labels.
+- Barra de progreso fina en la topbar (paso N de 8), orientación tipo wizard.
 Parker se exploró a fondo con Playwright (dropdowns MUI = normas SAE → tipo → lista); no se sigue
 peleando su SPA (bajo ROI); la copia Metcar ya es fiel al flujo con mejor UX para nuestro catálogo chico.
 

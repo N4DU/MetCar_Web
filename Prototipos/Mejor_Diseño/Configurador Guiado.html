@@ -118,7 +118,10 @@
   .fcard{display:flex;align-items:center;gap:13px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;transition:all .16s ease}
   .fcard:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(27,25,22,.09)}
   .fcard.sel{border-color:var(--red);background:#FCEFEA;box-shadow:0 5px 16px rgba(184,50,20,.16)}
-  .fcard .ic{width:52px;height:44px;flex-shrink:0;color:#3a3733;display:flex;align-items:center;justify-content:center}
+  .fcard .ic{position:relative;width:52px;height:44px;flex-shrink:0;color:#3a3733;display:flex;align-items:center;justify-content:center}
+  .fcard .ic .tthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s ease}
+  .fcard .ic.has-photo .tthumb{opacity:1}
+  .fcard .ic.has-photo .tico{visibility:hidden}
   .fcard .nm{display:block;font-family:var(--fb);font-weight:700;font-size:14px;color:var(--ink);line-height:1.2}
   .fcard .ds{display:block;font-family:var(--fb);font-size:11.5px;color:var(--muted);margin-top:3px}
   .fcard .stk{display:block;margin-top:6px;font-family:var(--ft);font-weight:700;font-size:9px;letter-spacing:1px;text-transform:uppercase}
@@ -262,6 +265,22 @@
     if(n.indexOf('brida')>=0) return 'Brida';
     if(n.indexOf('puntero')>=0) return 'Puntero';
     return '';
+  }
+
+  // Foto real del terminal (misma convención que el catálogo: img/catalogo/Terminales_Hidraulicos/<CODIGO>).
+  // Las cards agrupan por familia+ángulo; la foto es por código, así que se prueban todos los códigos
+  // de ese grupo y se muestra la primera foto que exista (fallback al ícono genérico si no hay ninguna).
+  function termPhotoBase(code){
+    return (window.MC_CATALOG&&window.MC_CATALOG.photoBase)?window.MC_CATALOG.photoBase({cat:'terminales',code:code}):('img/catalogo/Terminales_Hidraulicos/'+code);
+  }
+  function termCodes(fid,aid){
+    return (T.items||[]).filter(function(i){return i.fam===fid&&i.angle===aid&&i.end!==false&&i.code;}).map(function(i){return i.code;});
+  }
+  function termThumb(fid,aid){
+    var base='<span class="tico">'+TERM_ICON+'</span>';
+    var codes=termCodes(fid,aid);
+    if(!codes.length) return base;
+    return base+'<img class="tthumb" alt="" loading="lazy" data-cands="'+codes.join(',')+'">';
   }
 
   function type(id){return HOSE_TYPES.find(function(t){return t.id===id;});}
@@ -409,7 +428,7 @@
       var desc=termDesc(curFam,a.id);
       var szs=a.sizes.slice(0,4).join(', ')+(a.sizes.length>4?'…':'');
       h+='<button type="button" class="fcard '+(sel?'sel':'')+'" data-cfg="'+side+'|'+curFam+'|'+a.id+'" aria-pressed="'+sel+'" aria-label="'+f.label+' '+a.label+(desc?' '+desc:'')+'">'+
-         '<span class="ic">'+TERM_ICON+'</span><span><span class="nm">'+f.label+(desc?' · '+desc:'')+'</span>'+
+         '<span class="ic">'+termThumb(curFam,a.id)+'</span><span><span class="nm">'+f.label+(desc?' · '+desc:'')+'</span>'+
          '<span class="ds">'+a.label+'</span>'+
          (a.sizes.length?'<span class="ds" style="color:var(--muted2)">'+a.sizes.length+' medida'+(a.sizes.length>1?'s':'')+': '+szs+'</span>':'')+
          '<span class="stk '+(stk?'in-stk':'no-stk')+'">'+(stk?'● En stock':'○ A confirmar')+'</span></span></button>';
@@ -481,6 +500,16 @@
     p.querySelectorAll('[data-gauge]').forEach(function(el){el.onclick=function(){ S.gaugeId=el.getAttribute('data-gauge'); update(); };});
     p.querySelectorAll('[data-filt]').forEach(function(el){el.onclick=function(){ var pr=el.getAttribute('data-filt').split('|'); S['filt'+pr[0].toUpperCase()]=pr[1]; renderPanel(); };});
     p.querySelectorAll('[data-cfg]').forEach(function(el){el.onclick=function(){ var pr=el.getAttribute('data-cfg').split('|'); var side=pr[0]; S[side+'Fam']=pr[1]; S[side+'Angle']=+pr[2]; S[side+'Size']=null; update(); };});
+    p.querySelectorAll('.ic .tthumb').forEach(function(img){
+      var codes=(img.getAttribute('data-cands')||'').split(',').filter(Boolean); var i=0, ext='webp';
+      img.onload=function(){ if(img.parentNode) img.parentNode.classList.add('has-photo'); };
+      img.onerror=function(){
+        if(ext==='webp'){ ext='png'; img.src=termPhotoBase(codes[i])+'.png'; return; }
+        i++; if(i<codes.length){ ext='webp'; img.src=termPhotoBase(codes[i])+'.webp'; return; }
+        img.remove(); // sin foto en el grupo → queda el ícono genérico
+      };
+      img.src=termPhotoBase(codes[0])+'.webp';
+    });
     p.querySelectorAll('[data-size]').forEach(function(el){el.onclick=function(){ var pr=el.getAttribute('data-size').split('|'); S[pr[0]+'Size']=pr[1]; update(); };});
     var li=document.getElementById('len-in'), lr=document.getElementById('len-rg');
     if(li) li.oninput=function(){ var n=parseFloat(li.value.replace(',','.')); if(!isNaN(n)){S.length=Math.max(MINM,Math.min(MAXM,n)); if(lr){lr.value=S.length; lr.style.setProperty('--p',((S.length-MINM)/(MAXM-MINM)*100)+'%');} renderRail(); document.getElementById('btn-next').disabled=false;} };
