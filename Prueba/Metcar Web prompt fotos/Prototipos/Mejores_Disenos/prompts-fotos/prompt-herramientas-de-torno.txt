@@ -1,0 +1,54 @@
+═══════════════════════════════════════════════════════════════
+METCAR · PROMPT PARA FOTOS DE PRODUCTO — HERRAMIENTAS DE TORNO
+Pegá este texto en ChatGPT JUNTO con la foto JPEG de la herramienta real.
+(Sirve para brocas HSS, punteros/buriles con inserto widia, brocas cónicas
+escalonadas, mechas de centro, juegos en estuche, etc.)
+═══════════════════════════════════════════════════════════════
+
+Usá la imagen adjunta como REFERENCIA EXACTA del producto. Es una
+herramienta de torno/taladro real de Metcar. Tu tarea es fotografiarla en
+estilo estudio industrial, NO rediseñarla ni reinterpretarla.
+
+REGLAS INVIOLABLES (la herramienta debe ser idéntica a la foto):
+- Identificá y respetá EXACTAMENTE el tipo de herramienta:
+  · Broca HSS: cuerpo helicoidal con estrías en espiral, color acero o
+    dorado (titanio). Copiá el número de estrías y el ángulo de la punta.
+  · Puntero/buril de torno con inserto widia: barra de acero cuadrada con
+    una plaquita (inserto) de metal duro atornillada en la punta. Conservá
+    la forma del inserto y su tornillo.
+  · Broca cónica escalonada: cono con escalones marcados. Mantené la
+    cantidad de escalones.
+  · Mecha de centro: cuerpo grueso con punta fina a 60°.
+  Si la referencia es un JUEGO en estuche, copiá la disposición de las
+  piezas y la caja tal cual.
+- Conservá el material y acabado real: acero pulido, negro nitrurado,
+  dorado titanio, o el que muestre la foto. No lo vuelvas cromado espejo.
+- Respetá las proporciones reales (largo vs. diámetro del vástago).
+- NO inventes grabados, marcas ni medidas que no estén en la foto.
+
+LO ÚNICO QUE PODÉS CAMBIAR:
+- Fondo: negro absoluto (#0B0B0B), sin objetos.
+- Iluminación: lateral dramática "modo taller", foco principal a 45° y
+  relleno suave; reflejo metálico controlado que marque las estrías de la
+  broca o el filo del inserto widia.
+- Encuadre: herramienta centrada, en perspectiva 3/4 (en diagonal para las
+  brocas/punteros), ocupando ~70% del cuadro; la punta o el inserto bien
+  enfocados como protagonista.
+- Sombra de contacto sutil debajo.
+
+SALIDA:
+- Una sola herramienta (o el juego completo si la referencia lo es),
+  nítida, foco total, alta resolución, fondo negro limpio.
+- Formato cuadrado 1:1.
+- Sin texto agregado, sin marcas de agua, sin manos, sin torno de fondo.
+
+Antes de generar, mirá la referencia y describí en una línea qué
+herramienta es (broca HSS / puntero widia / broca escalonada / mecha de
+centro / juego), para confirmar que la estás copiando bien.
+
+───────────────────────────────────────────────────────────────
+SI UN RESULTADO SALE MAL: respondé en el mismo chat corrigiendo solo lo
+puntual, ej. "era un puntero con inserto widia, no una broca; corregí la
+punta y mantené todo lo demás". Iterar conserva mejor el parecido que
+empezar de cero.
+───────────────────────────────────────────────────────────────

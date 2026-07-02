@@ -342,7 +342,7 @@ a.crumb:hover{color:#fff}
     </div>
     <div class="nav-links">
       <a class="nl" href="catalogo.html">Catálogo</a>
-      <a class="nl" href="Configurador Visual.dc.html">Configurador</a>
+      <a class="nl" href="configurador.html">Configurador</a>
       <a class="nl" href="sobre-nosotros.html">Sobre Metcar</a>
       <a class="nl" href="metcar_homepage_v5.html#contacto">Contacto</a>
     </div>
@@ -358,7 +358,7 @@ a.crumb:hover{color:#fff}
 </nav>
 <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
   <a class="nl-m" href="catalogo.html">Catálogo</a>
-  <a class="nl-m" href="Configurador Visual.dc.html">Configurador</a>
+  <a class="nl-m" href="configurador.html">Configurador</a>
   <a class="nl-m" href="sobre-nosotros.html">Sobre Metcar</a>
   <a class="nl-m" href="metcar_homepage_v5.html#contacto">Contacto</a>
 </div>
@@ -435,7 +435,7 @@ a.crumb:hover{color:#fff}
       <div class="foot-links">
         <a class="foot-link" href="sobre-nosotros.html">Sobre Metcar</a>
         <a class="foot-link" href="metcar_homepage_v5.html#cobertura">Giras mensuales</a>
-        <a class="foot-link" href="Configurador Visual.dc.html">Configurador de mangueras</a>
+        <a class="foot-link" href="configurador.html">Configurador de mangueras</a>
         <a class="foot-link" href="metcar_homepage_v5.html#contacto">Contacto</a>
         <a class="foot-link" href="mi-cuenta.html">Mi cuenta</a>
       </div>
@@ -505,7 +505,7 @@ a.crumb:hover{color:#fff}
     }
     var codeLbl = it.code.indexOf('CFG-')===0 ? 'Manguera a medida' : it.code;
     var editBtn = p.configured
-      ? '<a class="ci-edit" href="Configurador Visual.dc.html?edit='+encodeURIComponent(it.line)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Editar</a>'
+      ? '<a class="ci-edit" href="configurador.html?edit='+encodeURIComponent(it.line)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Editar</a>'
       : '';
     var warn = !p.stock ? '<div class="ci-note-warn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>Sin stock — la disponibilidad se confirma en la cotización</div>' : '';
     return '<div class="ci" data-line="'+esc(it.line)+'">'+
@@ -537,7 +537,7 @@ a.crumb:hover{color:#fff}
       '<p class="empty-t">Agregá productos del catálogo o armá una manguera a medida. Después pedís la cotización en un clic.</p>'+
       '<div class="empty-ctas">'+
         '<a class="btn-p" href="catalogo.html">Ver catálogo<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>'+
-        '<a class="btn-g" href="Configurador Visual.dc.html">Configurar manguera</a>'+
+        '<a class="btn-g" href="configurador.html">Configurar manguera</a>'+
       '</div>'+
     '</div>';
   }

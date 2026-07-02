@@ -1,0 +1,61 @@
+# OBJETIVO
+
+Durante esta etapa del desarrollo existen dos versiones del Configurador de Mangueras.
+
+El objetivo es permitir comparar ambas fácilmente antes de decidir cuál será la definitiva.
+
+Esta implementación es TEMPORAL y deberá ser muy fácil de eliminar cuando se tome la decisión final.
+
+No quiero duplicar lógica innecesariamente ni introducir deuda técnica.
+
+--------------------------------------------------
+
+# IMPLEMENTACIÓN
+
+Actualmente existen dos configuradores.
+
+A partir de ahora la navegación debe funcionar de la siguiente manera:
+
+- En toda la web debe existir UN SOLO botón "Configurador de Mangueras".
+
+- Ese botón llevará a una única página del configurador.
+
+- Dentro de esa página debe existir un pequeño selector, discreto pero visible, ubicado preferentemente en una esquina superior.
+
+- Ese selector permitirá cambiar instantáneamente entre:
+
+• Configurador A
+• Configurador B
+
+La transición debe ser inmediata y mantener la mejor experiencia posible.
+
+--------------------------------------------------
+
+# REQUISITOS
+
+Esta funcionalidad es únicamente para comparar ambas versiones durante el desarrollo.
+
+Por lo tanto debe diseñarse pensando en que posteriormente pueda eliminarse en pocos minutos.
+
+Idealmente:
+
+- una sola feature flag
+- una sola configuración
+- un solo componente temporal
+- mínimo impacto sobre la arquitectura
+
+Cuando finalmente se elija un configurador, eliminar esta funcionalidad debe ser trivial.
+
+--------------------------------------------------
+
+# UX
+
+El selector NO debe parecer una funcionalidad permanente.
+
+Debe sentirse claramente como una herramienta interna de evaluación.
+
+No debe competir visualmente con el resto de la interfaz.
+
+No debe distraer al usuario.
+
+No debe alterar el branding de Metcar.

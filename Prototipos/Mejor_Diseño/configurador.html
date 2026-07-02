@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131110">
+<title>Configurador de Mangueras · Metcar</title>
+<meta name="description" content="Configurá tu manguera hidráulica a medida: tipo, diámetro, terminales y medida. Metcar arma el conjunto en taller.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23B83214'/><text x='16' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold' font-size='22'>M</text></svg>">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     ⚠ ARCHIVO TEMPORAL DE EVALUACIÓN A/B (comparar los dos configuradores).
+     Cuando se elija la versión definitiva, BORRAR este archivo y repuntar
+     todos los enlaces "configurador.html" al archivo ganador
+     ("Configurador Visual.dc.html" o "Configurador Guiado.html").
+     Los dos configuradores NO fueron modificados: cada uno funciona solo.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<style>
+  :root{ --abh:32px; }
+  html,body{margin:0;height:100%;background:#0E0D0C}
+  /* Barra de evaluación: deliberadamente sobria, se lee como herramienta interna, no compite con la web */
+  #ab-bar{position:fixed;top:0;left:0;right:0;height:var(--abh);z-index:2147483647;
+    display:flex;align-items:center;gap:10px;padding:0 12px;
+    background:#141210;border-bottom:1px solid rgba(255,255,255,.09);
+    font:600 11px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:.6px;color:rgba(255,255,255,.5);user-select:none}
+  #ab-bar .tag{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:1.3px;font-size:10.5px}
+  #ab-bar .dot{width:7px;height:7px;border-radius:50%;background:#d9a441;box-shadow:0 0 7px #d9a441}
+  #ab-bar .hint{color:rgba(255,255,255,.28);font-weight:500;letter-spacing:.3px;text-transform:none}
+  @media(max-width:620px){#ab-bar .hint{display:none}}
+  #ab-seg{margin-left:auto;display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:2px}
+  #ab-seg button{border:0;background:none;color:rgba(255,255,255,.55);font:inherit;padding:5px 13px;border-radius:5px;cursor:pointer;transition:background .12s,color .12s}
+  #ab-seg button.on{background:#B83214;color:#fff}
+  #ab-seg button:not(.on):hover{color:#fff}
+  #ab-seg button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  .abframe{position:fixed;left:0;top:var(--abh);width:100%;height:calc(100vh - var(--abh));height:calc(100dvh - var(--abh));border:0;display:block}
+  .abframe.hide{visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+  <div id="ab-bar" role="region" aria-label="Comparación de versiones (herramienta interna)">
+    <span class="tag"><span class="dot"></span>Modo prueba</span>
+    <span class="hint">Estamos evaluando dos versiones del configurador — elegí una:</span>
+    <div id="ab-seg" role="group" aria-label="Elegir versión del configurador">
+      <button type="button" data-ab="a" class="on" aria-pressed="true">Versión A · Visual</button>
+      <button type="button" data-ab="b" aria-pressed="false">Versión B · Guiado</button>
+    </div>
+  </div>
+  <iframe id="ab-fa" class="abframe" title="Configurador — Versión A (visual)"></iframe>
+  <iframe id="ab-fb" class="abframe hide" title="Configurador — Versión B (guiado)"></iframe>
+
+<script>
+(function(){
+  "use strict";
+  // Si el wrapper quedara embebido (p.ej. navegando Catálogo→Configurador dentro de un iframe), evitar la recursión: subir al top.
+  if(window.top!==window.self){ try{ window.top.location.replace(location.href); }catch(e){} return; }
+  var SRC = { a:'Configurador Visual.dc.html', b:'Configurador Guiado.html' };
+  var qs  = location.search || '';               // reenvía ?edit=... al configurador embebido
+  var fa  = document.getElementById('ab-fa');
+  var fb  = document.getElementById('ab-fb');
+  var btns= document.querySelectorAll('#ab-seg button');
+
+  var saved=null; try{ saved=localStorage.getItem('mc_cfg_ab'); }catch(e){}
+  // El "Editar" del carrito (?edit=) fuerza la Versión A (el visual soporta edición). Si no, se respeta la última elección.
+  var pick = /[?&]edit=/.test(qs) ? 'a' : (saved==='b' ? 'b' : 'a');
+
+  fa.src = SRC.a + qs;                            // A siempre carga (por defecto / edición)
+
+  function show(ab){
+    if(ab==='b' && !fb.getAttribute('src')) fb.src = SRC.b;   // B se carga la primera vez que hace falta
+    fa.classList.toggle('hide', ab!=='a');
+    fb.classList.toggle('hide', ab!=='b');
+    btns.forEach(function(b){ var on=b.getAttribute('data-ab')===ab; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    try{ localStorage.setItem('mc_cfg_ab', ab); }catch(e){}
+  }
+  btns.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-ab')); }; });
+
+  // Precarga B en segundo plano tras el primer render, para que el cambio A→B sea instantáneo.
+  window.addEventListener('load', function(){ setTimeout(function(){ if(!fb.getAttribute('src')) fb.src=SRC.b; }, 700); });
+
+  show(pick);
+})();
+</script>
+</body>
+</html>

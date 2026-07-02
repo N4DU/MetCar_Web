@@ -1,0 +1,45 @@
+═══════════════════════════════════════════════════════════════
+METCAR · PROMPT PARA FOTOS DE PRODUCTO — DISCOS DE CORTE
+Pegá este texto en ChatGPT JUNTO con la foto JPEG del disco real.
+═══════════════════════════════════════════════════════════════
+
+Usá la imagen adjunta como REFERENCIA EXACTA del producto. Es un disco
+de corte / desbaste / flap real de Metcar. Tu tarea es fotografiarlo en
+estilo estudio industrial, NO rediseñarlo ni reinterpretarlo.
+
+REGLAS INVIOLABLES (el disco debe ser idéntico a la foto):
+- Respetá el diámetro y el espesor exactos que se ven (un disco de corte
+  es FINO, 1.0–1.6 mm; uno de desbaste es GRUESO, 6 mm; un flap tiene
+  láminas de lija superpuestas). No cambies el tipo de disco.
+- Conservá el color real del abrasivo (marrón/granate, gris, verde inox,
+  según la referencia) y el centro metálico con el agujero de eje.
+- Copiá la etiqueta central tal cual: forma, colores y disposición. Si el
+  texto no se lee bien, dejalo neutro/ilegible — NO inventes marcas,
+  logos ni medidas que no estén en la foto.
+- Mantené las proporciones reales entre el agujero central, la etiqueta y
+  el borde del disco.
+
+LO ÚNICO QUE PODÉS CAMBIAR:
+- Fondo: negro absoluto (#0B0B0B), sin objetos ni mesa visible.
+- Iluminación: lateral dramática "modo taller", un foco principal a 45°
+  y un relleno suave; que el filo y el grano del abrasivo se lean nítidos
+  y la cara metálica del centro tenga un reflejo controlado.
+- Encuadre: disco centrado, en perspectiva 3/4 (ligeramente inclinado)
+  para que se aprecie el espesor del canto. Ocupa ~70% del cuadro.
+- Sombra de contacto sutil debajo.
+
+SALIDA:
+- Un solo disco, nítido, foco total, alta resolución, fondo negro limpio.
+- Formato cuadrado 1:1.
+- Sin texto agregado, sin marcas de agua, sin manos, sin amoladora.
+
+Antes de generar, mirá la referencia y describí en una línea qué tipo de
+disco es (corte fino / desbaste grueso / flap) y su diámetro aproximado,
+para confirmar que lo estás copiando bien.
+
+───────────────────────────────────────────────────────────────
+SI UN RESULTADO SALE MAL: respondé en el mismo chat corrigiendo solo lo
+puntual, ej. "era un disco de corte fino, no de desbaste; corregí el
+espesor y mantené todo lo demás". Iterar conserva mejor el parecido que
+empezar de cero.
+───────────────────────────────────────────────────────────────

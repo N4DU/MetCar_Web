@@ -135,6 +135,24 @@ Sobre `Configurador Guiado.html`, verificando cada cambio con Playwright (navega
 Parker se exploró a fondo con Playwright (dropdowns MUI = normas SAE → tipo → lista); no se sigue
 peleando su SPA (bajo ROI); la copia Metcar ya es fiel al flujo con mejor UX para nuestro catálogo chico.
 
+### #10 — Entrada única + selector A/B (temporal, para testear con la gente)  ✅ implementado
+Para comparar las dos versiones sin duplicar navegación, se unificó todo detrás de UN solo botón
+"Configurador de Mangueras". Diseñado para borrarse en minutos cuando se elija la definitiva.
+- **Un solo archivo nuevo** `configurador.html`: monta los DOS configuradores en dos iframes y los
+  alterna al instante (mostrar/ocultar, sin recargar; B se precarga en segundo plano). Barra superior
+  fina "Modo prueba" con selector A (Visual) / B (Guiado), sobria (se lee como herramienta interna,
+  no compite ni toca el branding). Recuerda la elección (`localStorage mc_cfg_ab`) y reenvía `?edit=`
+  al Visual (fuerza A). Guard anti-recursión si el wrapper quedara embebido.
+- **Los dos configuradores NO se modificaron** (salvo quitar del nav del Guiado los cross-links A/B,
+  que ahora los maneja el selector). Cero acoplamiento.
+- Todos los enlaces del sitio (nav, footers, catálogo, "Editar" del carrito con `?edit=`, home,
+  mi-cuenta, 404, sobre-nosotros) apuntan ahora a `configurador.html`. El home colapsó el par de
+  botones A/B en uno solo.
+- **CÓMO REVERTIR (trivial):** borrar `configurador.html` y reemplazar en todo el sitio
+  `configurador.html` → archivo ganador (`Configurador Visual.dc.html` o `Configurador Guiado.html`).
+- Verificado con Playwright: A y B renderizan completos dentro del wrapper, el selector alterna,
+  `?edit=` fuerza A. (El error de Fetch del framework DC es propio de `file://`, no pasa sobre http.)
+
 ### Próximas candidatas (sin orden fijo, re-evaluar cada ronda)
 - Guiado: repaso holístico de consistencia visual; revisar paso "Conjunto"/resumen; posible mini-preview.
 - Pulir cromo (más premium/limpio), transición casquillo↔collar, refinar el asiento de la tuerca.
