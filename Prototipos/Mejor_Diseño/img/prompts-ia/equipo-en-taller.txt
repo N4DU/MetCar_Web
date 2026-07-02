@@ -1,0 +1,56 @@
+IMAGEN: EL EQUIPO EN EL TALLER
+================================
+Destino en la web : sobre-nosotros.html → sección "En imágenes" (galería),
+                    cuarto lugar (hoy es un placeholder gris con ícono).
+Archivo final     : img/historia-equipo.webp
+Tamaño / formato  : 1200×900 px aprox (relación ~4:3), WebP calidad 80,
+                    objetivo < 130 KB.
+Objetivo comunicacional
+-----------------------
+Ponerle cara a "la misma gente de siempre" que promete el texto de la
+página. El visitante tiene que ver gente de trabajo real haciendo su
+trabajo real — no un retrato corporativo en fila mirando a cámara. Es la
+diferencia entre "empresa familiar de verdad" y "banco con foto de stock".
+
+FOTO BASE REQUERIDA (sacar en el taller)
+----------------------------------------
+- Interior del taller de armado de mangueras, durante trabajo real.
+- Escena ideal: una persona operando la prensa de mangueras (prensando un
+  terminal) y otra al fondo en el banco de trabajo o buscando un racor en
+  las estanterías. Dos o tres personas máximo.
+- Cámara a la altura del pecho, a 3–4 metros, lente normal (equivalente
+  35–50 mm). La prensa y la manguera en primer plano lateral, las personas
+  ocupando el tercio central-derecho. Profundidad: que se vean las
+  estanterías con stock desenfocadas al fondo.
+- Luz: la del taller tal cual es (tubos/portón abierto). Si hay un portón
+  con luz de día entrando de costado, usarlo como luz principal.
+- Ropa de trabajo real (la que usan siempre). Manos en la tarea, nadie
+  mirando a cámara.
+
+PROMPT DE EDICIÓN IA (aplicar SOBRE la foto base)
+--------------------------------------------------
+Fotografía documental de interior de taller hidráulico en actividad.
+Conservar EXACTAMENTE a las personas, sus rostros, posturas y ropa — no
+regenerar caras, no embellecer, no cambiar edades. Emparejar la luz: luz
+principal fría-neutra desde el portón (izquierda), relleno suave de tubos
+fluorescentes arriba, sombras abiertas con detalle. Recuperar detalle en
+las altas luces del metal (prensa, racores cromados) sin quemarlos.
+Limpiar solo distracciones menores del piso en primer plano si las hay.
+Corrección de color: neutros fieles, el rojo de cajas/máquinas hacia rojo
+ladrillo (#B83214), negros profundos tipo la paleta del sitio. Aspecto de
+réflex full-frame, 35 mm, f/4 (fondo levemente desenfocado), ISO 800 con
+grano fino visible. Estilo: reportaje industrial honesto tipo ensayo
+fotográfico de oficio (referencia: fotografía documental de talleres, no
+banco de imágenes corporativo).
+
+NEGATIVOS (evitar)
+------------------
+Caras retocadas o regeneradas, piel de cera, manos deformadas, cascos y
+EPP agregados que no estaban, taller "demasiado limpio" tipo showroom,
+poses de stock, sonrisas a cámara, HDR, desenfoque gaussiano falso.
+
+CRITERIO DE ACEPTACIÓN
+----------------------
+La familia y los empleados tienen que verse a sí mismos tal cual son. Si
+alguien dice "ese no soy yo", se descarta. La foto puede ser imperfecta;
+tiene que ser verdadera.

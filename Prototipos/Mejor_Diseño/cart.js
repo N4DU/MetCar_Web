@@ -6,7 +6,7 @@
 
    · NO es un e-commerce: no hay precios ni pago online.
      El carrito arma un PEDIDO que el cliente envía a cotizar.
-   · Estado en sessionStorage 'mc_cart' = [{code, qty, custom?}]
+   · Estado en localStorage 'mc_cart' = [{code, qty, custom?}]
      (compatible con el formato anterior {code, qty}).
    · custom: para ítems configurados (manguera a medida) que no
      están en el catálogo. {name, cat, specs[], stock, detail[]}
@@ -330,7 +330,7 @@
       '<p class="mc-cart-empty-t">Agregá productos del catálogo o armá una manguera a medida en el configurador.</p>' +
       '<div class="mc-cart-empty-ctas">' +
         '<a class="mc-btn mc-btn-p mc-btn-block" href="catalogo.html">Ver catálogo<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>' +
-        '<a class="mc-btn mc-btn-g mc-btn-block" href="Configurador Visual.dc.html">Configurar manguera</a>' +
+        '<a class="mc-btn mc-btn-g mc-btn-block" href="configurador.html">Configurar manguera</a>' +
       '</div>' +
     '</div>';
   }

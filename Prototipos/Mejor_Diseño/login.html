@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#131110">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23B83214'/><text x='16' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold' font-size='22'>M</text></svg>">
 <title>Ingresar · Metcar</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Ingresá a tu cuenta Metcar para enviar pedidos a cotizar y seguir su estado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +91,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Foco visible en campos (WCAG 2.4.7) */
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -145,6 +149,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 (function(){
   var qs = new URLSearchParams(location.search);
   var next = qs.get('next') || 'metcar_homepage_v5.html';
+  // Solo se acepta como destino un HTML relativo del propio sitio
+  // (evita open-redirect y javascript: vía ?next=).
+  if (!/^[\w %().-]+\.html(\?[^#]*)?(#[\w-]*)?$/.test(next)) next = 'metcar_homepage_v5.html';
   document.getElementById('link-reg').href = 'registro.html?next=' + encodeURIComponent(next);
   document.getElementById('btn-create').href = 'registro.html?next=' + encodeURIComponent(next);
 

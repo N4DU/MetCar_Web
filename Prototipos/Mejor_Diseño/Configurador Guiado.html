@@ -7,6 +7,7 @@
 <!-- target=_top: navegar fuera del configurador (Catálogo, Home, etc.) rompe el iframe del wrapper A/B temporal, así la barra no se ve en otras secciones. Inocuo fuera del wrapper. -->
 <base target="_top">
 <title>Configurador Guiado · Metcar</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://metcar.uy/configurador.html">
 <meta name="description" content="Armá tu manguera hidráulica paso a paso: tipo, diámetro, racores y medida. Metcar la arma en taller.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23B83214'/><text x='16' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold' font-size='22'>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,7 @@
   :root{
     --red:#B83214; --red-d:#8f2810; --dark:#1B1916; --ink:#1B1916;
     --bg:#E9E6DF; --rail:#F3F1EB; --card:#fff; --line:rgba(27,25,22,.12);
-    --muted:rgba(27,25,22,.55); --muted2:rgba(27,25,22,.4);
+    --muted:rgba(27,25,22,.66); --muted2:rgba(27,25,22,.58);
     --ft:'Barlow Condensed',sans-serif; --fb:'Barlow',system-ui,sans-serif;
     --fh:'Bebas Neue',sans-serif; --fm:'JetBrains Mono',monospace;
   }
@@ -170,6 +171,7 @@
 </style>
 </head>
 <body>
+<noscript><div style="padding:14px 20px;background:#B83214;color:#fff;font-family:sans-serif;text-align:center">JavaScript deshabilitado. El configurador necesita JavaScript para funcionar. Habilitalo en tu navegador para continuar.</div></noscript>
 <nav class="nav">
   <div class="nav-in">
     <a href="metcar_homepage_v5.html"><img src="img/logoMetcar.webp" alt="Metcar" style="height:26px;display:block"></a>
@@ -196,6 +198,7 @@
   </aside>
 
   <main class="main">
+    <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Configurador de mangueras a medida — paso a paso</h1>
     <div class="topbar">
       <div class="crumb"><small id="crumb-group">Manguera</small><br><span id="crumb-title">Tipo de manguera</span></div>
       <div class="nav-btns">
@@ -209,6 +212,7 @@
 </div>
 
 <script src="config.js"></script>
+<script src="auth.js"></script>
 <script src="terminales.js"></script>
 <script src="catalog-data.js"></script>
 <script src="cart.js"></script>
@@ -452,8 +456,8 @@
     var presets=[0.5,1,1.5,2,2.5,3];
     var pc=presets.map(function(v){var on=Math.abs(S.length-v)<0.001;return '<button type="button" class="chip '+(on?'sel':'')+'" data-len="'+v+'" aria-pressed="'+on+'" aria-label="Largo '+fmt2(v)+' metros">'+fmt2(v)+' m</button>';}).join('');
     return '<p class="panel-hint">Largo del cuerpo de la manguera, sin contar los terminales.</p>'+
-      '<div class="lenrow"><input id="len-in" class="lenin" inputmode="decimal" value="'+fmt2(S.length)+'"><span class="lentag">M</span></div>'+
-      '<input type="range" id="len-rg" min="'+MINM+'" max="'+MAXM+'" step="0.05" value="'+S.length+'" style="--p:'+sp+'%">'+
+      '<div class="lenrow"><input id="len-in" aria-label="Largo del cuerpo en metros" class="lenin" inputmode="decimal" value="'+fmt2(S.length)+'"><span class="lentag">M</span></div>'+
+      '<input type="range" id="len-rg" aria-label="Largo del cuerpo en metros" min="'+MINM+'" max="'+MAXM+'" step="0.05" value="'+S.length+'" style="--p:'+sp+'%">'+
       '<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted)"><span>'+fmt2(MINM)+' m</span><span class="lbl" style="font-size:10px">SOLO CUERPO · SIN TERMINALES</span><span>'+fmt2(MAXM)+' m</span></div>'+
       '<div class="lbl filt-t" style="margin:20px 0 10px">Medidas rápidas</div><div class="chips">'+pc+'</div>';
   }
@@ -557,7 +561,7 @@
   function syncCart(){ try{ var n=window.MCCart?MCCart.count():0; var b=document.getElementById('cart-badge'); if(b){ b.textContent=n; b.style.display=n>0?'flex':'none'; } }catch(e){} }
 
   // ── Init ──
-  try{ var saved=JSON.parse(localStorage.getItem('mc_guiado_v1')||'null'); if(saved&&typeof saved==='object'){ Object.keys(S).forEach(function(k){ if(saved[k]!=null) S[k]=saved[k]; }); if(S.step<0||S.step>=STEPS.length) S.step=0; } }catch(e){}
+  try{ var saved=JSON.parse(localStorage.getItem('mc_guiado_v1')||'null'); if(saved&&typeof saved==='object'){ Object.keys(S).forEach(function(k){ if(saved[k]!=null) S[k]=saved[k]; }); if(S.typeId&&!type(S.typeId)) S.typeId=null; if(S.gaugeId&&(!gauge(S.gaugeId)||(S.typeId&&type(S.typeId).gauges.indexOf(S.gaugeId)<0))) S.gaugeId=null; if(S.step<0||S.step>=STEPS.length) S.step=0; } }catch(e){}
   document.getElementById('btn-next').onclick=next;
   document.getElementById('btn-prev').onclick=prev;
   if(window.MCCart){ syncCart(); MCCart.onChange(syncCart); }

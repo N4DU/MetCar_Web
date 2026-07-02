@@ -28,7 +28,7 @@
   var UKEY = 'mc_users', SKEY = 'mc_session';
   var listeners = [];
 
-  function email() { return (window.MC && window.MC.email) || 'aleravsacul@gmail.com'; }
+  function email() { return (window.MC && window.MC.email) || ''; }
   function users() { try { return JSON.parse(localStorage.getItem(UKEY) || '[]'); } catch (e) { return []; } }
   function saveUsers(a) { localStorage.setItem(UKEY, JSON.stringify(a)); }
   function session() { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } }
@@ -40,7 +40,10 @@
     try {
       var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mc:' + s));
       return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
-    } catch (e) { return 'p:' + s; } // fallback (file://, navegadores viejos)
+    } catch (e) {
+      // Nunca guardar la contraseña en claro: sin crypto.subtle no hay registro/login.
+      throw new Error('Tu navegador no soporta el ingreso seguro. Actualizalo o probá con otro.');
+    }
   }
 
   function normEmail(e) { return String(e || '').trim().toLowerCase(); }

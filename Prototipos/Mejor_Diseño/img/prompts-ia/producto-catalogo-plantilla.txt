@@ -1,0 +1,61 @@
+PLANTILLA: FOTO DE PRODUCTO PARA EL CATÁLOGO
+=============================================
+Destino en la web : catalogo.html → tarjetas de producto.
+Base disponible   : fotos crudas ya sacadas en /Imagenes/Catalogo raw/
+                    (Punteros, Mangueras, Discos — fotos de WhatsApp con
+                    fondo de mesa/mano, luz mezclada).
+Archivo final     : img/catalogo/<Categoria>/<CODIGO>.webp
+                    (ej: Terminales_Hidraulicos/MC-TH-209.webp — el catálogo
+                    la levanta sola por convención, ver img/catalogo/_LEEME.txt)
+Tamaño / formato  : 1000×1000 px, fondo TRANSPARENTE, WebP, objetivo < 60 KB.
+
+Objetivo comunicacional
+-----------------------
+Que todo el catálogo se vea como UNA colección fotografiada el mismo día
+con el mismo equipo, aunque las fotos base vengan de WhatsApp en días
+distintos. La consistencia es lo que hace parecer catálogo de importador
+serio (referencias: catálogos de Parker, Gates, Manuli) y no feria online.
+
+REGLAS DE LA COLECCIÓN (idénticas para TODAS las fotos)
+--------------------------------------------------------
+- Vista: 3/4 frontal, eje mayor del producto en diagonal suave (~15°)
+  de abajo-izquierda a arriba-derecha.
+- Orientación por familia (para que las grillas se lean ordenadas):
+    Terminales/punteros → casquillo a la IZQUIERDA, boca/rosca a la DERECHA.
+    Mangueras (rollos)  → rollo de frente, etiqueta legible centrada.
+    Discos de corte     → de frente con leve inclinación, etiqueta arriba.
+- Luz: principal difusa grande arriba-izquierda (softbox), relleno suave
+  derecha, un toque de luz de canto atrás para despegar cromados del
+  fondo. Sombra: NINGUNA (fondo transparente); el sitio pone la suya.
+- El producto ocupa ~80 % del lienzo, centrado ópticamente.
+
+PROMPT DE EDICIÓN IA (aplicar SOBRE cada foto cruda)
+-----------------------------------------------------
+Fotografía de producto industrial de catálogo profesional. Conservar
+EXACTAMENTE la geometría, roscas, hexágonos, marcas grabadas y
+proporciones de la pieza original — no regenerar la pieza, no inventar
+roscas ni cambiar el número de caras de las tuercas. Recortar el fondo a
+transparencia total con borde limpio (sin halo). Reorientar según las
+reglas de la colección (vista 3/4, diagonal ~15°, casquillo a la
+izquierda). Reiluminar como estudio: luz difusa principal arriba-
+izquierda, relleno suave, reflejos especulares controlados en cromados
+(blancos con detalle, nunca quemados), acero con medios tonos grises
+neutros fieles. Goma de mangueras: negro profundo con textura visible,
+letras del lateral legibles tal cual son. Eliminar polvo, huellas y
+rayones superficiales menores; conservar el desgaste estructural real.
+Nitidez uniforme de f/11, aspecto de cámara de producto con lente macro
+100 mm. Sin sombra proyectada, sin reflejo de piso, sin fondo.
+
+NEGATIVOS (evitar)
+------------------
+Roscas derretidas o inventadas, texto grabado ilegible o inventado,
+hexágonos con caras de más/de menos, halos blancos del recorte, plástico
+de IA en el metal, sombras pegadas al producto, marcas de agua.
+
+CONTROL DE CALIDAD (por cada foto)
+-----------------------------------
+1. Comparar lado a lado con la foto cruda: ¿es LA MISMA pieza? (roscas,
+   caras, medidas grabadas). Si difiere, regenerar.
+2. Ponerla en la grilla del catálogo junto a las ya hechas: ¿parece de la
+   misma sesión? (misma luz, mismo ángulo, mismo tamaño relativo).
+3. Fondo 100 % transparente (probar sobre fondo oscuro Y claro).

@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#131110">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23B83214'/><text x='16' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold' font-size='22'>M</text></svg>">
 <title>Mi cuenta · Metcar</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Tu cuenta Metcar: historial de pedidos, estado de cotizaciones y datos de perfil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,6 +316,9 @@ a.crumb:hover{color:#fff}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Foco visible en campos (WCAG 2.4.7) */
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -441,6 +445,8 @@ a.crumb:hover{color:#fff}
         <a class="foot-link" href="catalogo.html?cat=mangueras">Mangueras Hidráulicas</a>
         <a class="foot-link" href="catalogo.html?cat=terminales">Terminales y Punteros</a>
         <a class="foot-link" href="catalogo.html?cat=discos">Discos de Corte</a>
+        <a class="foot-link" href="catalogo.html?cat=torno">Herramientas de Torno</a>
+        <a class="foot-link" href="catalogo.html?cat=gatos">Gatos Hidráulicos</a>
         <a class="foot-link" href="catalogo.html">Ver todo el catálogo</a>
       </div>
     </div>
@@ -448,6 +454,7 @@ a.crumb:hover{color:#fff}
       <div class="foot-col-title">Empresa</div>
       <div class="foot-links">
         <a class="foot-link" href="sobre-nosotros.html">Sobre Metcar</a>
+        <a class="foot-link" href="metcar_homepage_v5.html#cobertura">Giras mensuales</a>
         <a class="foot-link" href="configurador.html">Configurador de mangueras</a>
         <a class="foot-link" href="metcar_homepage_v5.html#contacto">Contacto</a>
       </div>
@@ -730,7 +737,7 @@ a.crumb:hover{color:#fff}
         '<div class="erow-m"><div class="erow-n">'+esc(it.name)+'</div><div class="erow-meta">'+esc(meta)+'</div></div>'+
         (l.removed
           ? '<button class="ex-btn undo" data-eundo="'+i+'" title="Reponer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>'
-          : '<input class="eqty" type="number" min="1" value="'+it.qty+'" data-eqty="'+i+'"><button class="ex-btn" data-edel="'+i+'" title="Quitar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>')+
+          : '<input class="eqty" type="number" min="1" aria-label="Cantidad" value="'+it.qty+'" data-eqty="'+i+'"><button class="ex-btn" data-edel="'+i+'" title="Quitar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>')+
       '</div>';
     }).join('');
     var picks=pickList().map(function(p){
@@ -743,7 +750,7 @@ a.crumb:hover{color:#fff}
     body.innerHTML=
       '<div class="mcm-sec">Productos del pedido</div>'+rows+
       '<div class="mcm-sec">Agregar productos</div>'+
-      '<div class="esearch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="edit-q" placeholder="Buscar producto o código…" value="'+esc(editState.q)+'"></div>'+
+      '<div class="esearch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="edit-q" aria-label="Buscar producto o código" placeholder="Buscar producto o código…" value="'+esc(editState.q)+'"></div>'+
       '<div class="epick">'+(picks||'<div class="epick-i"><div class="epick-meta">Sin resultados.</div></div>')+'</div>'+
       '<div class="erow-meta" style="padding:9px 0 2px;color:var(--txt3)">Para sumar una manguera a medida, usá el <a href="configurador.html" style="color:var(--red)">configurador</a>.</div>';
 
