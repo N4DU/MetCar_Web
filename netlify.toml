@@ -1,0 +1,35 @@
+# Configuración de despliegue en Netlify para el sitio Metcar.
+# El sitio vive en Prototipos/Mejor_Diseño/ (HTML/CSS/JS estático, sin build).
+
+[build]
+  base    = "Prototipos/Mejor_Diseño"
+  publish = "."
+  # Sitio 100% estático: no hay paso de compilación.
+
+# La home real del sitio es metcar_homepage_v5.html (no index.html).
+# Esta regla hace que "/" muestre ese archivo sin cambiar la URL visible.
+[[redirects]]
+  from   = "/"
+  to     = "/metcar_homepage_v5.html"
+  status = 200
+
+# Página de error 404 propia del sitio.
+[[redirects]]
+  from   = "/*"
+  to     = "/404.html"
+  status = 404
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Imágenes: no cambian de nombre al actualizarse, por eso el cache es
+# moderado (1 día) y no "immutable" (evita servir una versión vieja
+# indefinidamente si se reemplaza el archivo).
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
