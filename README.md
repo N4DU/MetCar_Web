@@ -7,4 +7,15 @@ This project exists thanks to all the people who contribute.
 </a>
 
 ---
-[![Tecnologías de Atlas](https://skillicons.dev/icons?i=py,flask,sqlite,html,css&titles=true)](https://skillicons.dev)
+A. Básico, con o sin enlace. Una guía de Adafruit lo usa sin envolverlo en ningún enlace.
+![Python, Flask y SQLite](https://skillicons.dev/icons?i=py,flask,sqlite)
+
+B. Con opciones
+![Tecnologías de Atlas](https://skillicons.dev/icons?i=py,flask,sqlite,html,css&theme=light&perline=5)
+
+C. Centrado, tal como lo muestra el README oficial:
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=py,flask,sqlite" alt="Python, Flask y SQLite">
+  </a>
+</p>
