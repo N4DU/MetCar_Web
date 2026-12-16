@@ -19,3 +19,11 @@ C. Centrado, tal como lo muestra el README oficial:
     <img src="https://skillicons.dev/icons?i=py,flask,sqlite" alt="Python, Flask y SQLite">
   </a>
 </p>
+
+
+A. Básico: se puede poner con o sin enlace; este es sin enlace (así lo usa una guía de Adafruit).  
+markdown
+![Python, Flask y SQLite](https://skillicons.dev/icons?i=py,flask,sqlite)  
+
+B. Con opciones  
+![Tecnologías de Atlas](https://skillicons.dev/icons?i=py,flask,sqlite,html,css&theme=light&perline=5)
