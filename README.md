@@ -22,8 +22,13 @@ C. Centrado, tal como lo muestra el README oficial:
 
 
 A. Básico: se puede poner con o sin enlace; este es sin enlace (así lo usa una guía de Adafruit).  
-markdown
-![Python, Flask y SQLite](https://skillicons.dev/icons?i=py,flask,sqlite)  
-
+![Python, Flask y SQLite](https://skillicons.dev/icons?i=py,flask,sqlite)   
+   
 B. Con opciones  
-![Tecnologías de Atlas](https://skillicons.dev/icons?i=py,flask,sqlite,html,css&theme=light&perline=5)
+![Tecnologías de Atlas](https://skillicons.dev/icons?i=py,flask,sqlite,html,css&theme=light&perline=5)  
+
+A. Básico: se puede poner con o sin enlace; este es sin enlace (así lo usa una guía de Adafruit).  
+https://skillicons.dev/icons?i=py,flask,sqlite   
+  
+B. Con opciones  
+(https://skillicons.dev/icons?i=py,flask,sqlite,html,css&theme=light&perline=5)
